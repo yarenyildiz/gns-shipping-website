@@ -329,84 +329,96 @@
 
     <section class="section gallery" id="galeri" aria-labelledby="gallery-title">
       <div class="container">
-        <p class="eyebrow" data-i18n="gallery.eyebrow">Sahadan Kareler</p>
-        <h2 class="title" id="gallery-title" data-i18n="gallery.title">Galeri</h2>
-        <span class="title-line" aria-hidden="true"></span>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="gallery.eyebrow">Sahadan Kareler</p>
+            <h2 class="title" id="gallery-title" data-i18n="gallery.title">Galeri</h2>
+            <span class="title-line" aria-hidden="true"></span>
+          </div>
+          <div class="gallery__controls">
+            <button type="button" class="gallery__arrow" data-gallery-step="-1" data-i18n-attr="aria-label:gallery.prev" aria-label="Önceki fotoğraf">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button type="button" class="gallery__arrow" data-gallery-step="1" data-i18n-attr="aria-label:gallery.next" aria-label="Sonraki fotoğraf">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
 
-        <ul class="gallery__grid" data-gallery>
-          <li class="gallery__item gallery__item--featured" data-reveal>
+        <ul class="gallery__track" data-gallery data-reveal>
+          <li class="gallery__item">
             <a class="gallery__link" href="/img/gallery/grab-hold.jpg">
-              <img src="/img/gallery/grab-hold.jpg" width="1600" height="1200" loading="lazy" decoding="async"
+              <img src="/img/gallery/grab-hold-sm.jpg" width="1067" height="800" loading="lazy" decoding="async"
                    data-i18n-attr="alt:gallery.1" alt="Kepçeyle gemi ambarına dökme yük yüklemesi">
             </a>
           </li>
-          <li class="gallery__item" data-reveal>
+          <li class="gallery__item">
             <a class="gallery__link" href="/img/gallery/morning-loading.jpg">
               <img src="/img/gallery/morning-loading-sm.jpg" width="640" height="853" loading="lazy" decoding="async"
                    data-i18n-attr="alt:gallery.2" alt="Sabah saatlerinde rıhtımda dökme yük yüklemesi">
             </a>
           </li>
-          <li class="gallery__item" data-reveal>
+          <li class="gallery__item">
             <a class="gallery__link" href="/img/gallery/fg-arzu.jpg">
               <img src="/img/gallery/fg-arzu-sm.jpg" width="1062" height="800" loading="lazy" decoding="async"
                    data-i18n-attr="alt:gallery.3" alt="Yük operasyonu sırasında rıhtıma yanaşık FG ARZU gemisi">
             </a>
           </li>
-          <li class="gallery__item" data-reveal>
+          <li class="gallery__item">
             <a class="gallery__link" href="/img/gallery/bulk-carrier-clouds.jpg">
               <img src="/img/gallery/bulk-carrier-clouds-sm.jpg" width="640" height="853" loading="lazy" decoding="async"
                    data-i18n-attr="alt:gallery.4" alt="Bulutlu bir günde rıhtıma yanaşmış dökme yük gemisi">
             </a>
           </li>
-          <li class="gallery__item" data-reveal>
+          <li class="gallery__item">
             <a class="gallery__link" href="/img/gallery/grab-pour.jpg">
               <img src="/img/gallery/grab-pour-sm.jpg" width="640" height="850" loading="lazy" decoding="async"
                    data-i18n-attr="alt:gallery.5" alt="Kepçeden ambara akan dökme yük">
             </a>
           </li>
-          <li class="gallery__item" data-reveal>
+          <li class="gallery__item">
             <a class="gallery__link" href="/img/gallery/sofia.jpg">
               <img src="/img/gallery/sofia-sm.jpg" width="640" height="1138" loading="lazy" decoding="async"
                    data-i18n-attr="alt:gallery.6" alt="Liman vinci ve tırlarla rıhtımda SOFIA gemisi">
             </a>
           </li>
-          <li class="gallery__item" data-reveal>
+          <li class="gallery__item">
             <a class="gallery__link" href="/img/gallery/dusk-loading.jpg">
               <img src="/img/gallery/dusk-loading-sm.jpg" width="640" height="853" loading="lazy" decoding="async"
                    data-i18n-attr="alt:gallery.7" alt="Gün batımında yüklenen ambar ve liman vinci">
             </a>
           </li>
-          <li class="gallery__item" data-reveal>
+          <li class="gallery__item">
             <a class="gallery__link" href="/img/gallery/material-handler.jpg">
               <img src="/img/gallery/material-handler-sm.jpg" width="640" height="853" loading="lazy" decoding="async"
                    data-i18n-attr="alt:gallery.8" alt="Malzeme elleçleme makinesiyle ambar operasyonu">
             </a>
           </li>
-          <li class="gallery__item" data-reveal>
+          <li class="gallery__item">
             <a class="gallery__link" href="/img/gallery/ship-crane.jpg">
               <img src="/img/gallery/ship-crane-sm.jpg" width="640" height="850" loading="lazy" decoding="async"
                    data-i18n-attr="alt:gallery.9" alt="Gemi vinci ve kepçeyle yükleme">
             </a>
           </li>
-          <li class="gallery__item" data-reveal>
+          <li class="gallery__item">
             <a class="gallery__link" href="/img/gallery/cs-silverwing.jpg">
               <img src="/img/gallery/cs-silverwing-sm.jpg" width="1067" height="800" loading="lazy" decoding="async"
                    data-i18n-attr="alt:gallery.10" alt="Mobil liman vinci yanında rıhtıma yanaşık CS SILVERWING gemisi">
             </a>
           </li>
-          <li class="gallery__item" data-reveal>
+          <li class="gallery__item">
             <a class="gallery__link" href="/img/gallery/hold-loading.jpg">
               <img src="/img/gallery/hold-loading-sm.jpg" width="640" height="853" loading="lazy" decoding="async"
                    data-i18n-attr="alt:gallery.11" alt="Rıhtım vinçleri yanında yüklemesi süren gemi ambarı">
             </a>
           </li>
-          <li class="gallery__item" data-reveal>
+          <li class="gallery__item">
             <a class="gallery__link" href="/img/gallery/grab-bridge.jpg">
               <img src="/img/gallery/grab-bridge-sm.jpg" width="640" height="850" loading="lazy" decoding="async"
                    data-i18n-attr="alt:gallery.12" alt="Gemi köprüüstü önünde hareket halindeki kepçe">
             </a>
           </li>
-          <li class="gallery__item" data-reveal>
+          <li class="gallery__item">
             <a class="gallery__link" href="/img/gallery/harbour-crane.jpg">
               <img src="/img/gallery/harbour-crane-sm.jpg" width="640" height="853" loading="lazy" decoding="async"
                    data-i18n-attr="alt:gallery.13" alt="Rıhtımdaki liman vinci ve yanaşık gemi">

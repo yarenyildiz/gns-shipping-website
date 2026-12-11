@@ -6,6 +6,42 @@ const SWIPE_THRESHOLD = 50;
  * the image. The thumbnail's alt text doubles as the caption.
  */
 export function initGallery() {
+  initTrack();
+  initLightbox();
+}
+
+/** Arrow buttons scroll the strip one photo at a time and disable at either end. */
+function initTrack() {
+  const track = document.querySelector('[data-gallery]');
+  const arrows = [...document.querySelectorAll('[data-gallery-step]')];
+  if (!track || !arrows.length) return;
+
+  const step = () => {
+    const item = track.firstElementChild;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return item ? item.getBoundingClientRect().width + gap : track.clientWidth;
+  };
+
+  const sync = () => {
+    const max = track.scrollWidth - track.clientWidth - 1;
+    arrows.forEach((arrow) => {
+      const direction = Number(arrow.dataset.galleryStep);
+      arrow.disabled = direction < 0 ? track.scrollLeft <= 0 : track.scrollLeft >= max;
+    });
+  };
+
+  arrows.forEach((arrow) => {
+    arrow.addEventListener('click', () => {
+      track.scrollBy({ left: Number(arrow.dataset.galleryStep) * step() });
+    });
+  });
+
+  track.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+}
+
+function initLightbox() {
   const links = [...document.querySelectorAll('[data-gallery] a')];
   const dialog = document.querySelector('[data-lightbox]');
   if (!links.length || !dialog || typeof dialog.showModal !== 'function') return;
