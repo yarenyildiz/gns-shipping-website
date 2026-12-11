@@ -9,6 +9,7 @@ The site is fully static. I deliberately kept it free of frameworks, bundlers an
 - Bilingual: Turkish at `/`, English at `/en/`, each served as fully translated markup with `hreflang` alternates
 - Scroll-spy navigation and scroll-triggered reveal animations via `IntersectionObserver`
 - Responsive layout from wide desktop down to small phones, with an accessible mobile menu (`aria-expanded`, Escape to close, focus return)
+- Photo gallery with a keyboard- and swipe-friendly lightbox built on the native `<dialog>` element
 - Client-side validated contact form
 - `LocalBusiness` structured data (JSON-LD) and Open Graph tags for search and link previews
 
@@ -27,8 +28,9 @@ js/modules/
   reveal.js             Scroll reveal animations
   scroll-spy.js         Active nav link tracking
   contact-form.js       Validation and mail hand-off
+  gallery.js            Gallery lightbox
 js/locales/             Translation dictionaries
-img/                    Logo, icons, section photos, ports map (TR and EN)
+img/                    Logo, icons, section photos, gallery, ports map (TR and EN)
 ```
 
 ## Running locally
@@ -59,6 +61,12 @@ To add a translated string:
 1. Add `data-i18n="section.key"` to the element in `index.html`.
 2. Add `'section.key'` to `js/locales/en.js`.
 3. Run `make build`.
+
+## Gallery
+
+Each photo exists twice in `img/gallery/`: `name-sm.jpg` (640px wide, used in the grid) and `name.jpg` (up to 1600px, opened in the lightbox). The links point at the full-size image, so the gallery still works without JavaScript. Thumbnail `alt` text is translated like any other attribute and doubles as the lightbox caption.
+
+To add a photo, export both sizes with EXIF stripped, add an `<li>` to the gallery list in `index.html` and its `gallery.N` alt text to `js/locales/en.js`.
 
 ## Contact form
 
