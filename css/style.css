@@ -673,15 +673,11 @@ html:has(.lightbox[open]) { overflow: hidden; }
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
 }
-.lightbox__caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  width: 100%;
+.lightbox__count {
   font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
   color: rgb(255 255 255 / 0.8);
 }
-.lightbox__count { flex-shrink: 0; font-variant-numeric: tabular-nums; }
 
 .lightbox__btn {
   position: fixed;

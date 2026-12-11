@@ -64,7 +64,7 @@ To add a translated string:
 
 ## Gallery
 
-Each photo exists twice in `img/gallery/`: `name-sm.jpg` (640px wide, used in the strip) and `name.jpg` (up to 1600px, opened in the lightbox). The links point at the full-size image, so the gallery still works without JavaScript. Thumbnail `alt` text is translated like any other attribute and doubles as the lightbox caption.
+Each photo exists twice in `img/gallery/`: `name-sm.jpg` (640px wide, used in the strip) and `name.jpg` (up to 1600px, opened in the lightbox). The links point at the full-size image, so the gallery still works without JavaScript. Thumbnail `alt` text is translated like any other attribute and is reused for the enlarged image.
 
 To add a photo, export both sizes with EXIF stripped, add an `<li>` to the gallery list in `index.html` and its `gallery.N` alt text to `js/locales/en.js`.
 

@@ -3,7 +3,7 @@ const SWIPE_THRESHOLD = 50;
 /**
  * Opens gallery links in a modal <dialog>. Each link points at the full-size
  * photo, so without JavaScript (or <dialog> support) the browser simply opens
- * the image. The thumbnail's alt text doubles as the caption.
+ * the image.
  */
 export function initGallery() {
   initTrack();
@@ -47,7 +47,6 @@ function initLightbox() {
   if (!links.length || !dialog || typeof dialog.showModal !== 'function') return;
 
   const image = dialog.querySelector('[data-lightbox-img]');
-  const caption = dialog.querySelector('[data-lightbox-caption]');
   const counter = dialog.querySelector('[data-lightbox-count]');
   let current = 0;
 
@@ -60,10 +59,8 @@ function initLightbox() {
   const show = (index) => {
     current = wrap(index);
     const link = links[current];
-    const { alt } = link.querySelector('img');
     image.src = link.href;
-    image.alt = alt;
-    caption.textContent = alt;
+    image.alt = link.querySelector('img').alt;
     counter.textContent = `${current + 1} / ${links.length}`;
     preload(wrap(current + 1));
     preload(wrap(current - 1));
